@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Weather Dashboard</h1>
+            <p class="subtitle">Get real-time weather information for any city</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name..." 
+                    aria-label="City search input"
+                >
+                <button id="searchBtn" aria-label="Search for city weather">
+                    Search
+                </button>
+            </div>
+            <div class="quick-cities">
+                <button class="quick-btn" data-city="London">London</button>
+                <button class="quick-btn" data-city="New York">New York</button>
+                <button class="quick-btn" data-city="Tokyo">Tokyo</button>
+                <button class="quick-btn" data-city="Paris">Paris</button>
+            </div>
+        </div>
+
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <div id="errorContainer" class="error-container hidden">
+            <div class="error-message">
+                <span class="error-icon">⚠️</span>
+                <div>
+                    <p id="errorText"></p>
+                    <button id="retryBtn" class="retry-btn">Retry</button>
+                </div>
+            </div>
+        </div>
+
+        <main id="weatherContainer" class="weather-container hidden">
+            <div class="weather-card main-weather">
+                <div class="city-info">
+                    <h2 id="cityName"></h2>
+                    <p id="weatherDescription"></p>
+                </div>
+
+                <div class="temperature-section">
+                    <div class="main-temp">
+                        <span id="temperature"></span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon">
+                </div>
+
+                <div class="feels-like">
+                    <p>Feels like <span id="feelsLike"></span>°C</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">💧</span>
+                        <h3>Humidity</h3>
+                    </div>
+                    <p class="metric-value" id="humidity"></p>
+                    <div class="progress-bar">
+                        <div id="humidityProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">💨</span>
+                        <h3>Wind Speed</h3>
+                    </div>
+                    <p class="metric-value" id="windSpeed"></p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">🔽</span>
+                        <h3>Pressure</h3>
+                    </div>
+                    <p class="metric-value" id="pressure"></p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">👁️</span>
+                        <h3>Visibility</h3>
+                    </div>
+                    <p class="metric-value" id="visibility"></p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">📈</span>
+                        <h3>Max Temp</h3>
+                    </div>
+                    <p class="metric-value" id="maxTemp"></p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">📉</span>
+                        <h3>Min Temp</h3>
+                    </div>
+                    <p class="metric-value" id="minTemp"></p>
+                </div>
+            </div>
+
+            <div class="additional-info">
+                <div class="info-item">
+                    <span class="info-label">Sunrise:</span>
+                    <span id="sunrise" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sunset:</span>
+                    <span id="sunset" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Country:</span>
+                    <span id="country" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Coordinates:</span>
+                    <span id="coordinates" class="info-value"></span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data provided by OpenWeatherMap API</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
